@@ -2,7 +2,7 @@
     Date: November 14, 2026
     Course: Introduction to Web Design and Development 
     Description: Styles the ecosystem website, including responsive page layouts, css grid, flexbox, images, text, buttons, and mobile media */
-*/
+
 
 /* website body font */
 body {
@@ -222,9 +222,90 @@ main li {
     color: #346b8a
 }
 
+/* creame background for the resources page only */
+body:has(> main.resources) {
+    background-color: #F5F1E8;
+}
+
+
+/* resources page main content background and layout */
+
+.resources {
+    background-color: #FFFFFF;
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 25px;
+    border: 1px solid #346B8A;
+    border-radius: 12px;
+    box-sizing: border-box;
+}
+
+/* Resources Page: Arrange resource cards in two columns */
+.resource-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* Style each educational resource card */
+.resource-card {
+    background-color: #F5F1E8;
+    border: 1px solid #346B8A;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+/* Resources Page: Blue Explore buttons */
+.resource-card a {
+    display: inline-block;
+    background-color: #346B8A;
+    color: #FFFFFF;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-family: Verdana, sans-serif;
+    font-weight: bold;
+    margin-top: auto;
+    align-self: center;
+}
+
+/* Change color when hovered or keyboard focused */
+.resource-card a:hover,
+.resource-card a:focus-visible {
+    background-color: #FFCA8C;
+    color: #222222;
+}
+
+
+
+/* Give resource headings a consistent appearance */
+
+
+
+
+.resource-card h3 {
+    color: #346B8A;
+    font-family: Verdana, sans-serif;
+}
+
+/* Make the fifth resource span both columns */
+.resource-card:last-child {
+    grid-column: 1 / -1;
+}
+
+
+
 /* Indent all paragraphs except the introduction*/
 .resources p:not(.intro) {
     text-indent: 2rem;
+}
+
+/* Remove paragraph indentation inside resource cards */
+.resources .resource-card p {
+    text-indent: 0;
 }
 
 /* Resources content box*/
@@ -405,12 +486,18 @@ main li {
     }
 }
 
-/* Styles the icons inside the footer */
+/* Styles the icons inside the footer smooth hover transition */
 footer img {
     width: 24px;
     height: 24px;
     vertical-align: middle;
     margin-right: 15px;
+    transition: transform 0.3s ease;
+}
+
+/* enlarge phone and email icons on hover */
+footer img:hover {
+    transform: scale(1.25);
 }
 
 /* Adds a background image to the footer Photo by ran liwen on Unsplash */
@@ -429,6 +516,24 @@ footer {
     text-align: right;
     padding-top: 10px;
     padding-bottom: 0px;
+}
+
+/*center name and website title in footer */
+.footer-copyright {
+    text-align: center;
+    font-family: Verdana, sans-serif;
+    font-weight: normal;
+    font-size: 18px;
+    margin: 10px 0;
+    padding-top: 20px;
+}
+
+/* blue divider below website name */
+.footer-divider {
+    border: none;
+    border-top: 2px solid #346B8A;
+    width: 35%;
+    margin: 15px auto;
 }
 
 /* Contact Page: Keep footer at bottom of viewport */
@@ -455,6 +560,30 @@ footer {
     color: white;
     margin: 0;
 }
+
+/* Contact Page: Cream background around navigation */
+.contact-page {
+    background-color: #F5F1E8;
+}
+
+
+/* contact page: cream background below navigation */
+
+body:has(.contact-form) main {
+    background-color: #F5F1E8;
+}
+
+/* Contact Page: Style the Contact Me banner */
+.contact-banner {
+    background-color: #346B8A;
+    color: #FFFFFF;
+    text-align: center;
+    padding: 20px;
+    margin: 15px 20px;
+    border-radius: 12px;
+    box-sizing: border-box;
+}
+
 
 /* Contact page form layout */
 
@@ -822,5 +951,26 @@ footer {
     .energy-transfer-table caption {
         font-size: 1rem;
 
+    }
+}
+
+/* Resources Page: Mobile layout */
+@media (max-width: 600px) {
+    .resources {
+        margin: 15px;
+        padding: 15px;
+    }
+
+    .resource-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .resource-card:last-child {
+        grid-column: auto;
+    }
+
+    .resource-card {
+        padding: 15px;
     }
 }

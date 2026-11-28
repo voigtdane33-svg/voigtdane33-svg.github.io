@@ -82,8 +82,10 @@
      flex-wrap: wrap;
      position: relative;
      z-index: 10;
-     background-color: #f5f1e8;
+     background-color: #346B8A;
      padding: 20px;
+     border-radius: 12px;
+     margin: 15px 20px;
 
 
  }
@@ -122,43 +124,43 @@
  /* Mobile navigation layout */
  @media (max-width: 600px) {
 
-    header {
-        flex-direction: row;
-        justify-content: space-between;
-        align-items: center;
-        gap: 15px;
-    }
+     header {
+         flex-direction: row;
+         justify-content: space-between;
+         align-items: center;
+         gap: 15px;
+     }
 
-    /* Hide navigation until hamburger is clicked */
-    header > nav {
-        display: none;
-    }
+     /* Hide navigation until hamburger is clicked */
+     header>nav {
+         display: none;
+     }
 
-    /* Show navigation when checkbox is checked */
-    header > .menu-toggle:checked ~ nav {
-        display: block;
-        width: 100%;
-    }
+     /* Show navigation when checkbox is checked */
+     header>.menu-toggle:checked~nav {
+         display: block;
+         width: 100%;
+     }
 
-    /* Stack main navigation links vertically */
-    header > nav > ul {
-        flex-direction: column;
-        width: 100%;
-        gap: 0;
-    }
+     /* Stack main navigation links vertically */
+     header>nav>ul {
+         flex-direction: column;
+         width: 100%;
+         gap: 0;
+     }
 
-    /* Adjust navigation links for mobile */
-    nav a {
-        padding: 10px;
-        font-size: 0.9rem;
-    }
+     /* Adjust navigation links for mobile */
+     nav a {
+         padding: 10px;
+         font-size: 0.9rem;
+     }
 
-    /* Show hamburger icon on mobile */
-    .hamburger {
-        display: block;
-        font-size: 2rem;
-        color: #346B8A;
-        margin-left: auto;
-        cursor: pointer;
-    }
-}
+     /* Show hamburger icon on mobile */
+     .hamburger {
+         display: block;
+         font-size: 2rem;
+         color: #F5F1E8;
+         margin-left: auto;
+         cursor: pointer;
+     }
+ }
