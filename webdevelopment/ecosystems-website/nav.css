@@ -29,8 +29,9 @@
      color: #346B8A;
      font-weight: bold;
      font-family: Arial, Helvetica, sans-serif;
-     border: 1px solid #346B8A;
-
+     border: 5px solid #346B8A;
+     border-radius: 10px;
+     padding: 10px;
      font-size: 1rem;
  }
 
